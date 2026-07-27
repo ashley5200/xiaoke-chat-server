@@ -1168,6 +1168,10 @@ textarea.field-input { min-height: 110px; resize: vertical; line-height: 1.6; }
 }
 
 </style>
+<script>
+// 前置声明：确保函数在 onclick 调用时可用
+let openPanel, toggleDiaryMode, pokeAvatar, addTodo, sendMsg;
+</script>
 </head>
 <body>
 
@@ -3341,6 +3345,15 @@ inputEl.addEventListener('keydown', e => {
     sendMsg();
   }
 });
+
+// ══════════════════════════════
+//  全局函数暴露（供 onclick 使用）
+// ══════════════════════════════
+window.openPanel = openPanel;
+window.toggleDiaryMode = toggleDiaryMode;
+window.pokeAvatar = pokeAvatar;
+window.addTodo = addTodo;
+window.sendMsg = sendMsg;
 
 // ══════════════════════════════
 //  启动
